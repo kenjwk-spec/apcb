@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id" data-os="ios" data-t="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Catatan</title>
+<meta name="theme-color" content="#000000">
+<script>
+(function(){
+var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1c20"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#b)"/><rect x="262" y="212" width="500" height="600" rx="120" fill="url(#g)"/><g fill="#0c0c0f" opacity=".85"><rect x="350" y="338" width="324" height="34" rx="17"/><rect x="350" y="432" width="324" height="34" rx="17"/><rect x="350" y="526" width="324" height="34" rx="17"/><rect x="350" y="620" width="190" height="34" rx="17"/></g></svg>';
+var img=new Image();
+img.onload=function(){
+  function png(s){var c=document.createElement('canvas');c.width=c.height=s;c.getContext('2d').drawImage(img,0,0,s,s);return c.toDataURL('image/png')}
+  function link(rel,href){var l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l)}
+  link('icon',png(64));
+  link('apple-touch-icon',png(180));
+  var m={name:'Catatan',short_name:'Catatan',start_url:location.href.split('#')[0],display:'standalone',background_color:'#000000',theme_color:'#000000',icons:[{src:png(192),sizes:'192x192',type:'image/png'},{src:png(512),sizes:'512x512',type:'image/png'}]};
+  link('manifest',URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'})));
+};
+img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+})();
+</script>
+<style>
+:root{
+  --tx:#14161a;--mut:rgba(20,22,26,.58);--dng:#e5392b;
+  --glass:rgba(255,255,255,.42);--glass2:rgba(255,255,255,.62);
+  --edge:rgba(255,255,255,.75);--edge2:rgba(255,255,255,.18);
+  --hl:rgba(255,255,255,.7);--sh:rgba(0,0,0,.14);
+  --base:#f2f2f4;--surf:#fff;--line:rgba(0,0,0,.09);--onpri:#fff;
+  --b1:#c4c4cc;--b2:#ffffff;--b3:#b4b4bc;
+  --pri:#111114;--font:-apple-system,"SF Pro Text",system-ui,"Segoe UI",sans-serif;
+  --r:26px;--rd:34px;--blur:26px;
+}
+[data-t=dark]{
+  --tx:#f1f3f7;--mut:rgba(241,243,247,.6);--dng:#ff6b5e;
+  --glass:rgba(30,30,34,.5);--glass2:rgba(70,70,78,.5);
+  --edge:rgba(255,255,255,.22);--edge2:rgba(255,255,255,.04);
+  --hl:rgba(255,255,255,.16);--sh:rgba(0,0,0,.5);
+  --base:#000;--surf:#1c1c1f;--line:rgba(255,255,255,.1);--onpri:#000;
+  --b1:#3c3c42;--b2:#1a1a1e;--b3:#2c2c31;
+  --pri:#fff;
+}
+[data-os=android]{--font:Roboto,"Google Sans",system-ui,sans-serif;--r:16px;--rd:0px;--hl:rgba(0,0,0,.09);--base:#f6f6f8}
+[data-os=android][data-t=dark]{--hl:rgba(255,255,255,.16);--base:#000}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--base);color:var(--tx);font:16px/1.5 var(--font);overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+.blobs{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;z-index:0}
+[data-os=android] .blobs{display:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.85;animation:fl 22s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:var(--b1)}
+.blobs i:nth-child(2){width:50vmax;height:50vmax;right:-22vmax;top:30%;background:var(--b2);animation-delay:-7s}
+.blobs i:nth-child(3){width:55vmax;height:55vmax;left:-10vmax;bottom:-25vmax;background:var(--b3);animation-delay:-13s}
+@keyframes fl{to{transform:translate(8vmax,-6vmax) scale(1.15)}}
+
+/* ===== iOS: liquid glass ===== */
+.glass{
+  position:relative;
+  background:linear-gradient(135deg,var(--glass2),var(--glass) 45%,var(--glass));
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(190%) brightness(1.04);
+  backdrop-filter:blur(var(--blur)) saturate(190%) brightness(1.04);
+  border:1px solid var(--edge);
+  border-right-color:var(--edge2);border-bottom-color:var(--edge2);
+  box-shadow:0 10px 30px var(--sh),inset 0 1.5px 0 var(--edge),inset 0 -1px 0 var(--edge2),inset 1px 0 0 var(--edge2);
+}
+.glass::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 70% at 18% -10%,rgba(255,255,255,.5),transparent 55%)}
+[data-t=dark] .glass::before{background:radial-gradient(120% 70% at 18% -10%,rgba(255,255,255,.16),transparent 55%)}
+.glass>*{position:relative;z-index:1}
+
+/* ===== Android: biasa, datar ===== */
+[data-os=android] .glass{
+  background:var(--surf);-webkit-backdrop-filter:none;backdrop-filter:none;
+  border:1px solid var(--line);box-shadow:none;
+}
+[data-os=android] .glass::before{display:none}
+
+#app{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1;padding-top:env(safe-area-inset-top);overflow:hidden}
+#track{display:flex;height:100%;width:100%;transition:transform .42s cubic-bezier(.22,.85,.3,1);will-change:transform}
+#track.dg{transition:none}
+.page{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;padding:0 16px 160px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:18px 4px 12px}
+#q{width:100%;padding:12px 16px;border-radius:999px;color:var(--tx);font:inherit;outline:none}
+#q::placeholder{color:var(--mut)}
+#list{display:grid;gap:12px;margin-top:14px}
+.lbl{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:8px 6px -2px;font-weight:600}
+.note{border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:transform .15s}
+.note:active{transform:scale(.98)}
+.note h3{margin:0 0 3px;font-size:17px}
+.note p{margin:0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.note small{display:flex;gap:6px;align-items:center;margin-top:8px;color:var(--mut);font-size:12px}
+.note small svg{width:13px;height:13px;color:var(--pri);fill:var(--pri)}
+.empty{text-align:center;color:var(--mut);margin-top:70px}
+
+/* dock */
+#dockw{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:center;pointer-events:none}
+#dockw>*{pointer-events:auto}
+#dock{display:flex;padding:6px;border-radius:var(--rd);width:min(230px,calc(100vw - 160px));touch-action:none;user-select:none;-webkit-user-select:none}
+.nb{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px 5px;color:var(--mut);font-size:11px;font-weight:600;border-radius:calc(var(--rd) - 6px);transition:color .2s}
+.nb.on{color:var(--pri)}
+#fab{position:absolute;right:16px;bottom:0;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:var(--pri)}
+#fab svg{width:28px;height:28px;stroke-width:2.2}
+
+/* lensa kaca yang bisa digeser (iOS) */
+#dock>#lens{position:absolute;left:6px;top:6px;bottom:6px;z-index:0;border-radius:calc(var(--rd) - 6px);transition:transform .5s cubic-bezier(.3,1.25,.45,1);pointer-events:none}
+#lens>b{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.34));
+  border:1px solid var(--edge);
+  box-shadow:0 4px 14px var(--sh),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.25);
+  -webkit-backdrop-filter:blur(6px) saturate(230%) brightness(1.12);backdrop-filter:blur(6px) saturate(230%) brightness(1.12);
+  transition:transform .28s cubic-bezier(.3,1.4,.5,1),box-shadow .28s}
+[data-t=dark] #lens>b{background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.08))}
+#lens.grab{transition:none}
+#lens.grab>b{transform:scale(1.16,1.24);box-shadow:0 10px 26px var(--sh),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3)}
+
+/* dock Android: bar datar */
+[data-os=android] #lens{display:none}
+[data-os=android] #dockw{bottom:0;flex-direction:column-reverse;align-items:flex-end}
+[data-os=android] #dock{width:100%;border-width:1px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));touch-action:auto}
+[data-os=android] .nb{font-size:12px}
+[data-os=android] .nb i{width:60px;height:30px;border-radius:15px;display:grid;place-items:center;transition:background .2s}
+[data-os=android] .nb.on i{background:var(--hl)}
+[data-os=android] .nb.on{color:var(--tx)}
+[data-os=android] #fab{position:static;margin:0 16px 16px 0;border-radius:18px;background:var(--pri);color:var(--onpri);border:0;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+
+/* editor */
+#ed{position:fixed;top:0;left:0;right:0;bottom:0;z-index:10;display:none;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+[data-os=android] #ed{background:var(--base)}
+#ed.on{display:flex}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.bar .sp{flex:1}
+.ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+[data-os=android] .ic{border-radius:14px}
+.ic.on{color:var(--pri)}.ic.on svg{fill:var(--pri)}
+.ic.del{color:var(--dng)}
+.sheet{flex:1;display:flex;flex-direction:column;border-radius:var(--rd);padding:10px 6px 6px;min-height:0}
+[data-os=android] .sheet{border-radius:var(--r)}
+#ti{border:0;background:none;color:var(--tx);font:700 24px var(--font);padding:10px 16px;outline:none;width:100%}
+#ti::placeholder,#bo::placeholder{color:var(--mut)}
+#bo{flex:1;border:0;background:none;color:var(--tx);font:inherit;padding:4px 16px 16px;outline:none;resize:none;width:100%}
+
+/* pengaturan */
+.grp{border-radius:var(--r);padding:16px;margin-bottom:14px}
+.grp h4{margin:0 0 4px;font-size:16px}
+.grp p{margin:0 0 12px;color:var(--mut);font-size:13px}
+.seg{display:flex;padding:4px;border-radius:999px;background:rgba(0,0,0,.08);gap:4px}
+[data-t=dark] .seg{background:rgba(255,255,255,.07)}
+.seg button{flex:1;padding:10px 6px;border-radius:999px;font-weight:600;color:var(--mut);transition:.2s;display:flex;gap:8px;justify-content:center;align-items:center}
+.seg button svg{width:18px;height:18px}
+.seg button.on{background:var(--hl);color:var(--tx);box-shadow:0 2px 8px var(--sh),inset 0 1px 0 var(--edge)}
+[data-os=android] .seg,[data-os=android] .seg button{border-radius:12px}
+[data-os=android] .seg{background:var(--hl)}
+[data-os=android] .seg button.on{background:var(--pri);color:var(--onpri);box-shadow:none}
+.info{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
+
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);padding:9px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="blobs"><i></i><i></i><i></i></div>
+
+<div id="app">
+  <div id="track">
+    <section class="page" id="pg-main">
+      <h1>Catatan</h1>
+      <input id="q" class="glass" type="search" placeholder="Cari catatan…">
+      <div id="list"></div>
+    </section>
+
+    <section class="page" id="pg-set">
+      <h1>Pengaturan</h1>
+      <div class="glass grp">
+        <h4>Gaya tampilan</h4>
+        <p>iOS memakai efek liquid glass. Android tampil biasa.</p>
+        <div class="seg" id="s-os">
+          <button data-v="android"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>Android</button>
+          <button data-v="ios"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="4"/><path d="M10 5.5h4"/></svg>iOS</button>
+        </div>
+      </div>
+      <div class="glass grp">
+        <h4>Tema</h4>
+        <p>Putih untuk siang hari, hitam untuk malam.</p>
+        <div class="seg" id="s-t">
+          <button data-v="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Putih</button>
+          <button data-v="dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>Hitam</button>
+        </div>
+      </div>
+      <div class="info">Catatan tersimpan di perangkat ini.</div>
+    </section>
+  </div>
+</div>
+
+<div id="dockw">
+  <nav id="dock" class="glass">
+    <div id="lens"><b></b></div>
+    <button class="nb on"><i><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></i><span>Utama</span></button>
+    <button class="nb"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></i><span>Pengaturan</span></button>
+  </nav>
+  <button id="fab" class="glass" aria-label="Catatan baru"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+
+<section id="ed">
+  <div class="bar">
+    <button class="ic glass" id="bk" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="sp"></span>
+    <button class="ic glass" id="pn" aria-label="Sematkan"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3zM12 14v7"/></svg></button>
+    <button class="ic glass del" id="dl" aria-label="Hapus"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>
+  </div>
+  <div class="sheet glass">
+    <input id="ti" placeholder="Judul">
+    <textarea id="bo" placeholder="Tulis catatan di sini…"></textarea>
+  </div>
+</section>
+<div id="toast" class="glass"></div>
+
+<script>
+(function(){
+  var KEY='catatan.v1', mem={};
+  function get(k){try{return window.localStorage.getItem(k)}catch(e){return mem[k]||null}}
+  function set(k,v){try{window.localStorage.setItem(k,v)}catch(e){mem[k]=v}}
+  var $=function(i){return document.getElementById(i)};
+  var root=document.documentElement;
+  var notes=[],cur=null;
+  try{notes=JSON.parse(get(KEY)||'[]')}catch(e){notes=[]}
+  function save(){set(KEY,JSON.stringify(notes))}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+  var app=$('app'),track=$('track'),dock=$('dock'),lens=$('lens'),fab=$('fab');
+  var navs=document.querySelectorAll('.nb');
+  var idx=0,pp=0;
+  function isIOS(){return root.getAttribute('data-os')==='ios'}
+  function lensW(){return (dock.clientWidth-12)/2}
+
+  /* posisi halaman + lensa (p = 0..1) */
+  function setP(p){
+    pp=p;
+    track.style.transform='translate3d('+(-p*100)+'%,0,0)';
+    var lw=lensW();lens.style.width=lw+'px';
+    lens.style.transform='translateX('+(p*lw)+'px)';
+    var a=Math.round(p);
+    for(var i=0;i<navs.length;i++)navs[i].classList.toggle('on',i===a);
+    fab.style.opacity=String(1-p);fab.style.pointerEvents=p>.5?'none':'auto';
+  }
+  function go(i){idx=i;track.classList.remove('dg');lens.classList.remove('grab');setP(i)}
+  for(var n=0;n<navs.length;n++)(function(i){navs[i].addEventListener('click',function(){go(i)})})(n);
+  window.addEventListener('resize',function(){setP(idx)});
+
+  /* pengaturan */
+  function mark(id,v){var c=$(id).children;for(var i=0;i<c.length;i++)c[i].classList.toggle('on',c[i].dataset.v===v)}
+  function applyOS(v){root.setAttribute('data-os',v);set('catatan.os',v);mark('s-os',v);requestAnimationFrame(function(){setP(idx)})}
+  function applyT(v){root.setAttribute('data-t',v);set('catatan.t',v);mark('s-t',v)}
+  applyOS(get('catatan.os')||(/iPhone|iPad|iPod|Mac/.test(navigator.userAgent)?'ios':'android'));
+  applyT(get('catatan.t')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+  $('s-os').addEventListener('click',function(e){var b=e.target.closest('button');if(b)applyOS(b.dataset.v)});
+  $('s-t').addEventListener('click',function(e){var b=e.target.closest('button');if(b)applyT(b.dataset.v)});
+
+  /* geser halaman (usap) */
+  var s=null;
+  app.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button)return;
+    s={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,m:0,x2:e.clientX};
+  });
+  app.addEventListener('pointermove',function(e){
+    if(!s)return;
+    var dx=e.clientX-s.x,dy=e.clientY-s.y;
+    if(!s.m&&(Math.abs(dx)>8||Math.abs(dy)>8)){
+      s.m=Math.abs(dx)>Math.abs(dy)?1:2;
+      if(s.m===1){try{app.setPointerCapture(s.id)}catch(_){}track.classList.add('dg')}
+    }
+    if(s.m===1){s.x2=e.clientX;setP(clamp(idx-dx/app.clientWidth,0,1))}
+  });
+  function send(){
+    if(!s)return;var o=s;s=null;
+    if(o.m!==1)return;
+    var dx=o.x2-o.x,v=dx/Math.max(1,Date.now()-o.t),t=idx;
+    if(dx<-app.clientWidth*.2||v<-.45)t=1;else if(dx>app.clientWidth*.2||v>.45)t=0;
+    go(t);
+  }
+  app.addEventListener('pointerup',send);app.addEventListener('pointercancel',send);
+
+  /* geser lensa dock (iOS) */
+  var d=null;
+  dock.addEventListener('pointerdown',function(e){
+    if(!isIOS()||(e.pointerType==='mouse'&&e.button))return;
+    d={x:e.clientX,id:e.pointerId,m:false};
+  });
+  dock.addEventListener('pointermove',function(e){
+    if(!d)return;
+    if(!d.m&&Math.abs(e.clientX-d.x)>5){
+      d.m=true;try{dock.setPointerCapture(d.id)}catch(_){}
+      lens.classList.add('grab');track.classList.add('dg');
+    }
+    if(d.m){var r=dock.getBoundingClientRect(),lw=lensW();setP(clamp((e.clientX-r.left-6-lw/2)/lw,0,1))}
+  });
+  function dend(){if(!d)return;var m=d.m;d=null;if(m)go(Math.round(pp))}
+  dock.addEventListener('pointerup',dend);dock.addEventListener('pointercancel',dend);
+
+  /* daftar catatan */
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fmt(t){return new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+  var pinSvg='<svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3zM12 14v7"/></svg>';
+  function card(n){
+    return '<div class="note glass" data-id="'+n.id+'"><h3>'+esc(n.title||'Tanpa judul')+'</h3>'+
+      (n.body?'<p>'+esc(n.body)+'</p>':'')+'<small>'+(n.pin?pinSvg:'')+fmt(n.upd)+'</small></div>';
+  }
+  function render(){
+    var q=$('q').value.trim().toLowerCase();
+    var f=notes.filter(function(n){return !q||(n.title+' '+n.body).toLowerCase().indexOf(q)>-1})
+      .sort(function(a,b){return b.upd-a.upd});
+    var pins=f.filter(function(n){return n.pin}),rest=f.filter(function(n){return !n.pin});
+    var h='';
+    if(pins.length)h+='<div class="lbl">Disematkan</div>'+pins.map(card).join('');
+    if(rest.length)h+=(pins.length?'<div class="lbl">Lainnya</div>':'')+rest.map(card).join('');
+    if(!f.length)h='<div class="empty">'+(q?'Tidak ada hasil.':'Belum ada catatan.<br>Ketuk + untuk mulai.')+'</div>';
+    $('list').innerHTML=h;
+  }
+  $('q').oninput=render;
+  $('list').addEventListener('click',function(e){var c=e.target.closest('.note');if(c)openNote(c.dataset.id)});
+
+  /* editor */
+  var ed=$('ed'),ti=$('ti'),bo=$('bo'),pn=$('pn');
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1600)}
+  function openNote(id){
+    cur=notes.filter(function(n){return n.id===id})[0];
+    if(!cur)cur={id:String(Date.now()),title:'',body:'',pin:false,upd:Date.now(),isNew:true};
+    ti.value=cur.title;bo.value=cur.body;pn.classList.toggle('on',!!cur.pin);
+        ed.classList.add('on');app.style.display='none';$('dockw').style.display='none';
+    history.pushState({e:1},'');
+    if(cur.isNew)setTimeout(function(){ti.focus()},60);
+  }
+  function commit(){
+    if(!cur)return;
+    var t=ti.value.trim(),b=bo.value,i=notes.indexOf(cur);
+    if(!t&&!b.trim()){if(i>-1)notes.splice(i,1)}
+    else{
+      if(cur.isNew||cur.title!==t||cur.body!==b){cur.title=t;cur.body=b;cur.upd=Date.now()}
+      delete cur.isNew;if(i<0)notes.push(cur);
+    }
+    save();cur=null;
+  }
+  function hide(){commit();ed.classList.remove('on');app.style.display='';$('dockw').style.display='';render();setP(idx)}
+  function back(){if(history.state&&history.state.e)history.back();else hide()}
+  window.addEventListener('popstate',function(){if(ed.classList.contains('on'))hide()});
+  fab.onclick=function(){openNote()};
+  $('bk').onclick=back;
+  pn.onclick=function(){cur.pin=!cur.pin;pn.classList.toggle('on',cur.pin);toast(cur.pin?'Disematkan':'Sematan dilepas')};
+  $('dl').onclick=function(){
+    if(!confirm('Hapus catatan ini?'))return;
+    var i=notes.indexOf(cur);if(i>-1)notes.splice(i,1);
+    save();cur=null;back();toast('Catatan dihapus');
+  };
+  var tmr;function auto(){clearTimeout(tmr);tmr=setTimeout(function(){
+    if(!cur)return;var t=ti.value.trim(),b=bo.value;if(!t&&!b.trim())return;
+    cur.title=t;cur.body=b;cur.upd=Date.now();delete cur.isNew;
+    if(notes.indexOf(cur)<0)notes.push(cur);save();
+  },400)}
+  ti.oninput=auto;bo.oninput=auto;
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&cur){var c=cur;commit();cur=c;c.isNew=false}});
+  render();setP(0);
+})();
+</script>
+</body>
+</html>
